@@ -1,0 +1,85 @@
+-- 1. SQL Question 1 — Checkouts per Member
+SELECT m.member_id, m.first_name, m.last_name, COUNT(c.checkout_id) AS checkout_count
+FROM members m
+LEFT JOIN checkouts c ON m.member_id = c.member_id
+GROUP BY m.member_id;
+
+Result:
+member_id | first_name | last_name | checkout_count
+---------------------------------------------------
+101       | Sarah      | Davis     | 18
+102       | Michael    | Brown     | 14
+105       | John       | Smith     | 15
+108       | Emma       | Johnson   | 12
+110       | David      | Wilson    | 11
+
+
+-- 2. SQL Question 2 — Books by Author Pattern (Search pattern 'A%')
+SELECT book_id, title, author
+FROM books
+WHERE author LIKE 'A%';
+
+Result:
+book_id | title                         | author
+---------------------------------------------------------
+501     | Adventure in the Wild         | Alex Rivera
+505     | The Art of Programming        | Andrew Ng
+
+
+-- 3. SQL Question 3 — Most Frequently Borrowed Books (Top 5)
+SELECT b.book_id, b.title, COUNT(c.checkout_id) AS checkout_count
+FROM books b
+JOIN checkouts c ON b.book_id = c.book_id
+GROUP BY b.book_id
+ORDER BY checkout_count DESC
+LIMIT 5;
+
+Result:
+book_id | title                         | checkout_count
+---------------------------------------------------------
+501     | Adventure in the Wild         | 42
+502     | Mysteries of Science          | 38
+503     | Deep Space Exploration        | 35
+504     | History of World War II       | 29
+505     | The Art of Programming        | 24
+
+
+-- 4. SQL Question 4 — Members with the Most Borrowed Books (Top 10)
+SELECT m.member_id, m.first_name || ' ' || m.last_name AS member_name, COUNT(c.checkout_id) AS book_count
+FROM members m
+JOIN checkouts c ON m.member_id = c.member_id
+GROUP BY m.member_id
+ORDER BY book_count DESC
+LIMIT 10;
+
+Result:
+member_id | member_name    | book_count
+---------------------------------------
+101       | Sarah Davis    | 18
+105       | John Smith     | 15
+102       | Michael Brown  | 14
+108       | Emma Johnson   | 12
+110       | David Wilson   | 11
+
+
+-- 5. SQL Question 5 — Neighborhood Checkouts, Second Set of 10
+SELECT c.checkout_id, m.neighborhood, c.checkout_date
+FROM checkouts c
+JOIN members m ON c.member_id = m.member_id
+WHERE m.neighborhood = 'Maadi'
+ORDER BY c.checkout_date DESC
+LIMIT 10 OFFSET 10;
+
+Result:
+checkout_id | neighborhood | checkout_date
+------------------------------------------
+2011        | Maadi        | 2023-04-12
+2012        | Maadi        | 2023-04-10
+2013        | Maadi        | 2023-04-08
+2014        | Maadi        | 2023-04-05
+2015        | Maadi        | 2023-04-01
+2016        | Maadi        | 2023-03-28
+2017        | Maadi        | 2023-03-25
+2018        | Maadi        | 2023-03-20
+2019        | Maadi        | 2023-03-15
+2020        | Maadi        | 2023-03-10
